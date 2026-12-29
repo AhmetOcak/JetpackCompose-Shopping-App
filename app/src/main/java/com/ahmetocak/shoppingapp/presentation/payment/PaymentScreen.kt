@@ -41,6 +41,17 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.components.ShoppingSh
 import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppTheme
 import com.ahmetocak.shoppingapp.utils.CustomPreview
 import com.ahmetocak.shoppingapp.utils.DELIVERY_FEE
+import androidx.compose.ui.platform.testTag
+
+object PaymentTestTags {
+    const val HOLDER_NAME_FIELD = "payment_holder_name_field"
+    const val CARD_NUMBER_FIELD = "payment_card_number_field"
+    const val EXPIRY_DATE_FIELD = "payment_expiry_date_field"
+    const val CVC_FIELD = "payment_cvc_field"
+    const val PAY_BUTTON = "payment_pay_button"
+    const val SUCCESS_TEXT = "payment_success_text"
+    const val CONTINUE_SHOPPING_BUTTON = "payment_continue_shopping_button"
+}
 
 @Composable
 fun PaymentScreen(
@@ -123,12 +134,15 @@ private fun PaymentScreenContent(
                     modifier = modifier
                         .fillMaxWidth()
                         .padding(horizontal = dimensionResource(id = R.dimen.four_level_margin))
-                        .padding(top = dimensionResource(id = R.dimen.two_level_margin)),
+                        .padding(top = dimensionResource(id = R.dimen.two_level_margin))
+                        .testTag(PaymentTestTags.SUCCESS_TEXT),
                     text = stringResource(id = R.string.payment_success),
                     textAlign = TextAlign.Center
                 )
                 ShoppingButton(
-                    modifier = modifier.padding(top = dimensionResource(id = R.dimen.two_level_margin)),
+                    modifier = modifier
+                        .padding(top = dimensionResource(id = R.dimen.two_level_margin))
+                        .testTag(PaymentTestTags.CONTINUE_SHOPPING_BUTTON),
                     onClick = onContinueShoppingClick,
                     buttonText = stringResource(id = R.string.continue_shopping)
                 )
@@ -171,6 +185,7 @@ private fun PaymentScreenContent(
             }
             Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
                 ShoppingButton(
+                    modifier = Modifier.testTag(PaymentTestTags.PAY_BUTTON),
                     onClick = onPaymentClicked,
                     buttonText = stringResource(id = R.string.payment)
                 )
@@ -219,7 +234,8 @@ private fun CardHolderName(
     OutlinedTextField(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = dimensionResource(id = R.dimen.two_level_margin)),
+            .padding(top = dimensionResource(id = R.dimen.two_level_margin))
+            .testTag(PaymentTestTags.HOLDER_NAME_FIELD),
         value = holderNameVal,
         onValueChange = onHolderNameChanged,
         singleLine = true,
@@ -243,7 +259,8 @@ private fun CardNumber(
     OutlinedTextField(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = dimensionResource(id = R.dimen.two_level_margin)),
+            .padding(top = dimensionResource(id = R.dimen.two_level_margin))
+            .testTag(PaymentTestTags.CARD_NUMBER_FIELD),
         value = cardNumberVal,
         onValueChange = onCardNumberChanged,
         singleLine = true,
@@ -276,7 +293,8 @@ private fun CardDateAndCVC(
         OutlinedTextField(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .testTag(PaymentTestTags.EXPIRY_DATE_FIELD),
             value = expiryDateVal,
             onValueChange = onExpiryDateChanged,
             singleLine = true,
@@ -296,7 +314,8 @@ private fun CardDateAndCVC(
         OutlinedTextField(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .testTag(PaymentTestTags.CVC_FIELD),
             value = cvcVal,
             onValueChange = onCvcChanged,
             singleLine = true,

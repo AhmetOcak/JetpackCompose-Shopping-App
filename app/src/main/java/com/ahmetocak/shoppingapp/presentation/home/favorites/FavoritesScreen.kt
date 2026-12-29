@@ -40,6 +40,14 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppThem
 import com.ahmetocak.shoppingapp.presentation.home.HomeSections
 import com.ahmetocak.shoppingapp.presentation.home.ShoppingAppBottomBar
 import com.ahmetocak.shoppingapp.utils.CustomPreview
+import androidx.compose.ui.platform.testTag
+
+object FavoritesTestTags {
+    const val ITEM = "favorite_item"
+    const val TITLE = "favorite_item_title"
+    const val REMOVE_BUTTON = "favorite_item_remove_button"
+    const val EMPTY_VIEW = "favorites_empty_view"
+}
 
 @Composable
 fun FavoritesScreen(
@@ -128,7 +136,9 @@ private fun FavoritesScreenContent(
                 }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag(FavoritesTestTags.EMPTY_VIEW),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {

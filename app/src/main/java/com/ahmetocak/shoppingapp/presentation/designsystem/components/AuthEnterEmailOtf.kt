@@ -26,12 +26,13 @@ fun AuthEnterEmailOtf(
     value: String,
     onValueChange: (String) -> Unit,
     isError: Boolean,
-    labelText: String
+    labelText: String,
+    modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
 
     OutlinedTextField(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = dimensionResource(id = R.dimen.one_level_margin)),
         value = value,

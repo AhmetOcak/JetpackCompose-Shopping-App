@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.ahmetocak.shoppingapp.R
+import androidx.compose.ui.platform.testTag
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,6 +47,7 @@ fun FavoriteItem(
     onFavoriteItemClicked: () -> Unit
 ) {
     Card(
+        modifier = Modifier.testTag(FavoritesTestTags.ITEM),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         border = BorderStroke(
             1.dp, Brush.horizontalGradient(
@@ -70,7 +72,10 @@ fun FavoriteItem(
         ) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
                 CompositionLocalProvider(LocalMinimumInteractiveComponentEnforcement provides false) {
-                    IconButton(onClick = onRemoveFavoriteClicked) {
+                    IconButton(
+                        modifier = Modifier.testTag(FavoritesTestTags.REMOVE_BUTTON),
+                        onClick = onRemoveFavoriteClicked
+                    ) {
                         Icon(
                             imageVector = Icons.Filled.Clear,
                             contentDescription = null,
@@ -95,7 +100,8 @@ fun FavoriteItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = dimensionResource(id = R.dimen.one_level_margin))
-                    .padding(horizontal = dimensionResource(id = R.dimen.one_level_margin)),
+                    .padding(horizontal = dimensionResource(id = R.dimen.one_level_margin))
+                    .testTag(FavoritesTestTags.TITLE),
                 text = title,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold,

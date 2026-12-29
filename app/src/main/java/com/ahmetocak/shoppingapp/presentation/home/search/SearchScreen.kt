@@ -39,6 +39,11 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppThem
 import com.ahmetocak.shoppingapp.presentation.home.HomeSections
 import com.ahmetocak.shoppingapp.presentation.home.ShoppingAppBottomBar
 import com.ahmetocak.shoppingapp.utils.CustomPreview
+import androidx.compose.ui.platform.testTag
+
+object SearchTestTags {
+    const val SEARCH_FIELD = "search_field"
+}
 
 @Composable
 fun SearchScreen(
@@ -94,7 +99,8 @@ private fun SearchScreenContent(
             OutlinedTextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = dimensionResource(id = R.dimen.two_level_margin)),
+                    .padding(top = dimensionResource(id = R.dimen.two_level_margin))
+                    .testTag(SearchTestTags.SEARCH_FIELD),
                 value = searchValue,
                 onValueChange = onSearchValChanged,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),

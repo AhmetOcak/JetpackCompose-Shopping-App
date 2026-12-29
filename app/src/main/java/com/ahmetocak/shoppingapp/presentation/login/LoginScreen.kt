@@ -24,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -42,6 +43,19 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.components.ShoppingSh
 import com.ahmetocak.shoppingapp.presentation.designsystem.components.WelcomeText
 import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppTheme
 import com.ahmetocak.shoppingapp.utils.CustomPreview
+
+object LoginTestTags {
+    const val SCREEN = "login_screen"
+    const val EMAIL_FIELD = "login_email_field"
+    const val PASSWORD_FIELD = "login_password_field"
+    const val REMEMBER_ME_CHECKBOX = "login_remember_me_checkbox"
+    const val LOGIN_BUTTON = "login_button"
+    const val FORGOT_PASSWORD_BUTTON = "login_forgot_password_button"
+    const val REGISTER_BUTTON = "login_register_button"
+    const val RESET_PASSWORD_DIALOG = "login_reset_password_dialog"
+    const val RESET_PASSWORD_EMAIL_FIELD = "login_reset_password_email_field"
+    const val RESET_PASSWORD_SEND_BUTTON = "login_reset_password_send_button"
+}
 
 @Composable
 fun LoginScreen(
@@ -69,7 +83,8 @@ fun LoginScreen(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(200.dp),
+                    .height(200.dp)
+                    .testTag(LoginTestTags.RESET_PASSWORD_DIALOG),
             ) {
                 Column(
                     modifier = Modifier
@@ -79,6 +94,7 @@ fun LoginScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     AuthEnterEmailOtf(
+                        modifier = Modifier.testTag(LoginTestTags.RESET_PASSWORD_EMAIL_FIELD),
                         value = viewModel.passwordResetEmail,
                         onValueChange = viewModel::updatePasswordResetEmail,
                         isError = uiState.resetPasswordEmailFieldErrorMessage != null,
@@ -92,6 +108,7 @@ fun LoginScreen(
                     )
                     Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.two_level_margin)))
                     ShoppingButton(
+                        modifier = Modifier.testTag(LoginTestTags.RESET_PASSWORD_SEND_BUTTON),
                         onClick = viewModel::sendPasswordResetEmail,
                         buttonText = stringResource(id = R.string.send)
                     )
@@ -156,6 +173,7 @@ private fun LoginScreenContent(
         Column(
             modifier = modifier
                 .fillMaxSize()
+                .testTag(LoginTestTags.SCREEN)
                 .padding(horizontal = dimensionResource(id = R.dimen.two_level_margin))
                 .padding(bottom = dimensionResource(id = R.dimen.eight_level_margin)),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -163,12 +181,14 @@ private fun LoginScreenContent(
         ) {
             WelcomeText(modifier = Modifier, text = stringResource(id = R.string.hello_again))
             AuthEnterEmailOtf(
+                modifier = Modifier.testTag(LoginTestTags.EMAIL_FIELD),
                 value = emailValue,
                 onValueChange = onEmailValueChange,
                 isError = emailFieldError,
                 labelText = emailFieldLabel
             )
             AuthEnterPasswordOtf(
+                modifier = Modifier.testTag(LoginTestTags.PASSWORD_FIELD),
                 value = passwordValue,
                 onValueChange = onPasswordValueChange,
                 isError = passwordFieldError,
@@ -179,11 +199,14 @@ private fun LoginScreenContent(
                 onCheckedChange = onCheckedChange
             )
             ShoppingButton(
-                modifier = Modifier,
+                modifier = Modifier.testTag(LoginTestTags.LOGIN_BUTTON),
                 onClick = onLoginClicked,
                 buttonText = stringResource(id = R.string.login)
             )
-            TextButton(onClick = onForgotPasswordClick) {
+            TextButton(
+                modifier = Modifier.testTag(LoginTestTags.FORGOT_PASSWORD_BUTTON),
+                onClick = onForgotPasswordClick
+            ) {
                 Text(
                     text = stringResource(id = R.string.forgot_password),
                     fontWeight = FontWeight.Bold,
@@ -198,6 +221,7 @@ private fun LoginScreenContent(
                 Text(text = stringResource(id = R.string.no_account))
                 Spacer(modifier = Modifier.width(4.dp))
                 TextButton(
+                    modifier = Modifier.testTag(LoginTestTags.REGISTER_BUTTON),
                     onClick = onRegisterClick,
                     contentPadding = PaddingValues(0.dp)
                 ) {
@@ -225,6 +249,7 @@ private fun RememberMeBox(
     ) {
         CompositionLocalProvider(LocalMinimumInteractiveComponentEnforcement provides false) {
             Checkbox(
+                modifier = Modifier.testTag(LoginTestTags.REMEMBER_ME_CHECKBOX),
                 checked = checked,
                 onCheckedChange = onCheckedChange
             )

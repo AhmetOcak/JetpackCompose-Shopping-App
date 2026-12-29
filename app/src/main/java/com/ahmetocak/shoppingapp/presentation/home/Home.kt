@@ -31,6 +31,12 @@ import com.ahmetocak.shoppingapp.presentation.home.profile.ProfileScreen
 import com.ahmetocak.shoppingapp.presentation.home.search.SearchScreen
 import com.ahmetocak.shoppingapp.utils.REMEMBER_ME
 import com.google.firebase.auth.FirebaseAuth
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+
+object HomeTestTags {
+    fun bottomBarItem(section: HomeSections) = "bottom_bar_${section.name.lowercase()}"
+}
 
 fun NavGraphBuilder.addHomeGraph(
     onProductClick: (Product, NavBackStackEntry) -> Unit,
@@ -107,6 +113,7 @@ fun ShoppingAppBottomBar(
     NavigationBar {
         tabs.forEach { section ->
             NavigationBarItem(
+                modifier = Modifier.testTag(HomeTestTags.bottomBarItem(section)),
                 selected = currentSection.route == section.route,
                 onClick = {
                     if (currentSection.route != section.route) {

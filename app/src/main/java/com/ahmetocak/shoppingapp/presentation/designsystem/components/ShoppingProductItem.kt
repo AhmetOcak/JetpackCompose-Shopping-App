@@ -41,6 +41,13 @@ import coil.request.ImageRequest
 import com.ahmetocak.shoppingapp.R
 import com.ahmetocak.shoppingapp.model.shopping.Product
 import com.ahmetocak.shoppingapp.model.shopping.Rating
+import androidx.compose.ui.platform.testTag
+
+object ProductItemTestTags {
+    const val CARD = "product_item_card"
+    const val TITLE = "product_item_title"
+    const val PRICE = "product_item_price"
+}
 
 private val imageModifier = Modifier
     .fillMaxWidth()
@@ -60,7 +67,9 @@ fun ShoppingProductItem(
     onProductClick: (Product) -> Unit
 ) {
     Card(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag(ProductItemTestTags.CARD),
         onClick = remember { { onProductClick(
             Product(id, title, price, description, category, image, Rating(rate, count))
         ) } },
@@ -100,7 +109,8 @@ fun ShoppingProductItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = dimensionResource(id = R.dimen.one_level_margin))
-                    .padding(horizontal = dimensionResource(id = R.dimen.one_level_margin)),
+                    .padding(horizontal = dimensionResource(id = R.dimen.one_level_margin))
+                    .testTag(ProductItemTestTags.TITLE),
                 text = title ?: "null",
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold,
@@ -110,7 +120,9 @@ fun ShoppingProductItem(
                 color = Color.Black
             )
             Text(
-                modifier = Modifier.padding(top = dimensionResource(id = R.dimen.one_level_margin)),
+                modifier = Modifier
+                    .padding(top = dimensionResource(id = R.dimen.one_level_margin))
+                    .testTag(ProductItemTestTags.PRICE),
                 text = "$${price}",
                 color = Color.Black
             )

@@ -46,6 +46,11 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppThem
 import com.ahmetocak.shoppingapp.presentation.home.HomeSections
 import com.ahmetocak.shoppingapp.presentation.home.ShoppingAppBottomBar
 import com.ahmetocak.shoppingapp.utils.CustomPreview
+import androidx.compose.ui.platform.testTag
+
+object ProductTestTags {
+    const val CART_BUTTON = "product_cart_button"
+}
 
 @Composable
 fun ProductScreen(
@@ -135,7 +140,10 @@ private fun ProductScreenContent(
                         text = stringResource(id = R.string.discover_products),
                         style = MaterialTheme.typography.headlineMedium
                     )
-                    IconButton(onClick = onShoppingCartClicked) {
+                    IconButton(
+                        modifier = Modifier.testTag(ProductTestTags.CART_BUTTON),
+                        onClick = onShoppingCartClicked
+                    ) {
                         Icon(imageVector = Icons.Outlined.ShoppingCart, contentDescription = null)
                     }
                 }

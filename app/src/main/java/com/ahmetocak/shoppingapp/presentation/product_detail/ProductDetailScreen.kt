@@ -45,6 +45,16 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.components.ShoppingSc
 import com.ahmetocak.shoppingapp.presentation.designsystem.components.ShoppingShowToastMessage
 import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppTheme
 import com.ahmetocak.shoppingapp.utils.CustomPreview
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+
+object ProductDetailTestTags {
+    const val TITLE = "product_detail_title"
+    const val PRICE = "product_detail_price"
+    const val FAVORITE_BUTTON = "product_detail_favorite_button"
+    const val CART_BUTTON = "product_detail_cart_button"
+}
 
 @Composable
 fun ProductDetailScreen(
@@ -167,7 +177,9 @@ private fun ProductDetails(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                modifier = Modifier.padding(start = dimensionResource(id = R.dimen.two_level_margin)),
+                modifier = Modifier
+                    .padding(start = dimensionResource(id = R.dimen.two_level_margin))
+                    .testTag(ProductDetailTestTags.PRICE),
                 text = "$$price",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
@@ -178,7 +190,8 @@ private fun ProductDetails(
                     .padding(
                         start = dimensionResource(id = R.dimen.four_level_margin),
                         end = dimensionResource(id = R.dimen.two_level_margin)
-                    ),
+                    )
+                    .testTag(ProductDetailTestTags.CART_BUTTON),
                 onClick = onAddToCartClicked,
                 contentPadding = PaddingValues(vertical = 12.dp),
                 shape = RoundedCornerShape(8.dp)
@@ -217,7 +230,12 @@ private fun ProductInfo(
                 )
                 Text(text = "$rate")
             }
-            IconButton(onClick = onFavoriteBtnClicked) {
+            IconButton(
+                modifier = Modifier
+                    .testTag(ProductDetailTestTags.FAVORITE_BUTTON)
+                    .semantics { selected = isProductFavorite },
+                onClick = onFavoriteBtnClicked
+            ) {
                 Icon(
                     imageVector = if (isProductFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                     contentDescription = null,
@@ -228,7 +246,8 @@ private fun ProductInfo(
         Text(
             modifier = Modifier
                 .padding(horizontal = dimensionResource(id = R.dimen.two_level_margin))
-                .padding(top = dimensionResource(id = R.dimen.one_level_margin)),
+                .padding(top = dimensionResource(id = R.dimen.one_level_margin))
+                .testTag(ProductDetailTestTags.TITLE),
             text = title,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold

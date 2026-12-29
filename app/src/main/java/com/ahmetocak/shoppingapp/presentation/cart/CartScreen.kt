@@ -45,6 +45,13 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.components.ShoppingSh
 import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppTheme
 import com.ahmetocak.shoppingapp.utils.CustomPreview
 import com.ahmetocak.shoppingapp.utils.DELIVERY_FEE
+import androidx.compose.ui.platform.testTag
+
+object CartTestTags {
+    const val SUBTOTAL = "cart_subtotal"
+    const val CHECKOUT_BUTTON = "cart_checkout_button"
+    const val EMPTY_VIEW = "cart_empty_view"
+}
 
 @Composable
 fun CartScreen(
@@ -112,7 +119,11 @@ private fun CartScreenContent(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(text = stringResource(id = R.string.sub_total))
-                    Text(text = "$${String.format("%.2f", subtotal)}", fontWeight = FontWeight.Bold)
+                    Text(
+                        modifier = Modifier.testTag(CartTestTags.SUBTOTAL),
+                        text = "$${String.format("%.2f", subtotal)}",
+                        fontWeight = FontWeight.Bold
+                    )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -128,7 +139,10 @@ private fun CartScreenContent(
             CheckOutButton(subtotal = subtotal, onCheckoutBtnClicked = onCheckoutBtnClicked)
         }
     } else {
-        EmptyCartListView(modifier = modifier, messageId = R.string.cart_empty)
+        EmptyCartListView(
+            modifier = modifier.testTag(CartTestTags.EMPTY_VIEW),
+            messageId = R.string.cart_empty
+        )
     }
 }
 
@@ -208,7 +222,8 @@ private fun CheckOutButton(
     Button(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(id = R.dimen.two_level_margin)),
+            .padding(horizontal = dimensionResource(id = R.dimen.two_level_margin))
+            .testTag(CartTestTags.CHECKOUT_BUTTON),
         onClick = onCheckoutBtnClicked,
         contentPadding = PaddingValues(vertical = 16.dp),
         shape = RoundedCornerShape(16.dp)

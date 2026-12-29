@@ -42,6 +42,17 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.ahmetocak.shoppingapp.R
+import androidx.compose.ui.platform.testTag
+
+object CartItemTestTags {
+    const val ITEM = "cart_item"
+    const val TITLE = "cart_item_title"
+    const val PRICE = "cart_item_price"
+    const val COUNT = "cart_item_count"
+    const val INCREASE_BUTTON = "cart_item_increase_button"
+    const val DECREASE_BUTTON = "cart_item_decrease_button"
+    const val REMOVE_BUTTON = "cart_item_remove_button"
+}
 
 @Composable
 fun CartItem(
@@ -54,7 +65,7 @@ fun CartItem(
     onIncreaseClicked: (Int) -> Unit,
     onDecreaseClicked: (Int) -> Unit
 ) {
-    Column {
+    Column(modifier = Modifier.testTag(CartItemTestTags.ITEM)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -100,7 +111,9 @@ private fun CartPriceAndCount(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .testTag(CartItemTestTags.PRICE),
             text = "$${String.format("%.2f", price)}",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
@@ -122,14 +135,19 @@ private fun CartNameAndRemove(id: Int, title: String, onRemoveItemClick: (Int) -
         verticalAlignment = Alignment.Top
     ) {
         Text(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .testTag(CartItemTestTags.TITLE),
             text = title,
             style = MaterialTheme.typography.titleMedium,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
             color = Color.Black
         )
-        IconButton(onClick = { onRemoveItemClick(id) }) {
+        IconButton(
+            modifier = Modifier.testTag(CartItemTestTags.REMOVE_BUTTON),
+            onClick = { onRemoveItemClick(id) }
+        ) {
             Icon(imageVector = Icons.Filled.Clear, contentDescription = null, tint = Color.Black)
         }
     }
@@ -180,6 +198,7 @@ private fun CartItemCountSetter(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IcBtn(
+            modifier = Modifier.testTag(CartItemTestTags.DECREASE_BUTTON),
             onClick = {
                 if (count != 1) {
                     count--
@@ -199,8 +218,13 @@ private fun CartItemCountSetter(
                 Color.Gray
             }
         )
-        Text(text = "$count", color = Color.Black)
+        Text(
+            modifier = Modifier.testTag(CartItemTestTags.COUNT),
+            text = "$count",
+            color = Color.Black
+        )
         IcBtn(
+            modifier = Modifier.testTag(CartItemTestTags.INCREASE_BUTTON),
             onClick = {
                 if (count < 10) {
                     count++
@@ -225,6 +249,7 @@ private fun CartItemCountSetter(
 
 @Composable
 private fun IcBtn(
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
     tint: Color,
     borderColor: Color,
@@ -232,7 +257,7 @@ private fun IcBtn(
     enabled: Boolean
 ) {
     IconButton(
-        modifier = Modifier.border(1.dp, borderColor, RoundedCornerShape(16.dp)),
+        modifier = modifier.border(1.dp, borderColor, RoundedCornerShape(16.dp)),
         onClick = onClick,
         enabled = enabled
     ) {

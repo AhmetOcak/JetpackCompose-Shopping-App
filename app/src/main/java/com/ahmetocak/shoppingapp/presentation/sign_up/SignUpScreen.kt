@@ -25,6 +25,15 @@ import com.ahmetocak.shoppingapp.presentation.designsystem.components.ShoppingSh
 import com.ahmetocak.shoppingapp.presentation.designsystem.components.WelcomeText
 import com.ahmetocak.shoppingapp.presentation.designsystem.theme.ShoppingAppTheme
 import com.ahmetocak.shoppingapp.utils.CustomPreview
+import androidx.compose.ui.platform.testTag
+
+object SignUpTestTags {
+    const val SCREEN = "sign_up_screen"
+    const val EMAIL_FIELD = "sign_up_email_field"
+    const val PASSWORD_FIELD = "sign_up_password_field"
+    const val VERIFY_PASSWORD_FIELD = "sign_up_verify_password_field"
+    const val SIGN_UP_BUTTON = "sign_up_button"
+}
 
 @Composable
 fun SignUpScreen(
@@ -91,7 +100,8 @@ private fun SignUpScreenContent(
             modifier = modifier
                 .fillMaxSize()
                 .padding(horizontal = dimensionResource(id = R.dimen.two_level_margin))
-                .padding(bottom = dimensionResource(id = R.dimen.eight_level_margin)),
+                .padding(bottom = dimensionResource(id = R.dimen.eight_level_margin))
+                .testTag(SignUpTestTags.SCREEN),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Bottom
         ) {
@@ -100,22 +110,27 @@ private fun SignUpScreenContent(
                 value = emailValue,
                 onValueChange = onEmailValueChange,
                 labelText = emailLabel,
-                isError = emailFieldError
+                isError = emailFieldError,
+                modifier = Modifier.testTag(SignUpTestTags.EMAIL_FIELD)
             )
             AuthEnterPasswordOtf(
                 value = passwordValue,
                 onValueChange = onPasswordChange,
                 labelText = passwordLabel,
-                isError = passwordFieldError
+                isError = passwordFieldError,
+                modifier = Modifier.testTag(SignUpTestTags.PASSWORD_FIELD)
             )
             AuthEnterPasswordOtf(
                 value = verifyPasswordValue,
                 onValueChange = onVerifyPasswordChange,
                 labelText = verifyPasswordLabel,
-                isError = verifyPasswordFieldError
+                isError = verifyPasswordFieldError,
+                modifier = Modifier.testTag(SignUpTestTags.VERIFY_PASSWORD_FIELD)
             )
             ShoppingButton(
-                modifier = modifier.padding(top = dimensionResource(id = R.dimen.one_level_margin)),
+                modifier = modifier
+                    .padding(top = dimensionResource(id = R.dimen.one_level_margin))
+                    .testTag(SignUpTestTags.SIGN_UP_BUTTON),
                 onClick = onSignUpClick,
                 buttonText = stringResource(id = R.string.sign_up)
             )
